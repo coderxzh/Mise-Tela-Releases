@@ -1,10 +1,26 @@
 # Mise-Tela · 本地 AI 无限画布
 
-**简体中文** · [English](README.en.md)　|　[下载最新版 Windows x64](https://github.com/coderxzh/Mise-Tela-Releases/releases/latest) · [安装教程](#安装与升级) · [第一次生成视频](#第一次生成视频) · [图片模型](#文生图与图像编辑) · [常见问题](#常见问题)
+**简体中文** · [English](README.en.md)　|　[下载最新版 Windows x64](https://github.com/coderxzh/Mise-Tela-Releases/releases/latest) · [AI 辅助安装](#让-ai-agent-协助安装) · [安装教程](#安装与升级) · [第一次生成视频](#第一次生成视频) · [图片模型](#文生图与图像编辑) · [常见问题](#常见问题)
 
 在同一张画布上，用 **MOSS Image** 生成图片，用 **Qwen Image 2.1** 编辑，再将图片接到 **MiniMax H3** 视频节点。视频由 Tela 在本机推理。可以单独使用其中一项功能，无需另装或启动 ComfyUI，本地生成无需 API 密钥。
 
 > **第一次下载？** 打开 [Releases](https://github.com/coderxzh/Mise-Tela-Releases/releases/latest)，展开 **Assets**，只下载 `Mise-Tela-Setup-版本号.exe`。安装包不含模型。页面上的 Source code、更新清单、差量包和可选加速包均无需手动下载。
+
+[![无限画布与 Agent 侧栏，展示角色、道具和视频节点](assets/screenshots/canvas.webp)](assets/screenshots/canvas.webp)
+
+| 项目首页与生成历史 | 素材库与角色分类 |
+| :---: | :---: |
+| [![项目首页与生成历史](assets/screenshots/projects.webp)](assets/screenshots/projects.webp) | [![素材库与角色分类](assets/screenshots/library.webp)](assets/screenshots/library.webp) |
+| **Qwen Image 2.1 多角度编辑** | **MiniMax H3 视频生成参数** |
+| [![Qwen Image 2.1 多角度编辑](assets/screenshots/angles.webp)](assets/screenshots/angles.webp) | [![MiniMax H3 视频生成参数](assets/screenshots/video.webp)](assets/screenshots/video.webp) |
+
+## 让 AI Agent 协助安装
+
+[安装 Skill 手册](skills/install-mise-tela/SKILL.md) · [模型下载清单与 SHA-256 校验值](skills/install-mise-tela/references/models.csv)
+
+把下面这段话发给能读取链接的外部 AI Agent 即可。支持本地 Skill 的工具也可以导入完整的 [install-mise-tela 文件夹](skills/install-mise-tela)，用 `$install-mise-tela` 调用。
+
+> 请阅读 https://raw.githubusercontent.com/coderxzh/Mise-Tela-Releases/main/skills/install-mise-tela/SKILL.md 和配套模型清单，帮我在 Windows 上配置 Mise-Tela。先确认我的显存、内存和磁盘空间，推荐一套 H3 模型，列出缺少的文件、下载量和存放目录。等我确认后再下载安装。
 
 ## 安装与升级
 

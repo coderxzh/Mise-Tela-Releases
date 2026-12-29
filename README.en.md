@@ -1,10 +1,26 @@
 # Mise-Tela · An infinite canvas for local AI
 
-[简体中文](README.md) · **English**　|　[Download for Windows x64](https://github.com/coderxzh/Mise-Tela-Releases/releases/latest) · [Installation](#installation-and-upgrades) · [First video](#generate-your-first-video) · [Image models](#create-and-edit-images) · [Troubleshooting](#troubleshooting)
+[简体中文](README.md) · **English**　|　[Download for Windows x64](https://github.com/coderxzh/Mise-Tela-Releases/releases/latest) · [AI setup](#setup-with-an-ai-agent) · [Installation](#installation-and-upgrades) · [First video](#generate-your-first-video) · [Image models](#create-and-edit-images) · [Troubleshooting](#troubleshooting)
 
 Create an image with **MOSS Image**, edit it with **Qwen Image 2.1**, then connect it to a **MiniMax H3** video node on the same canvas. Tela runs video inference on your PC. You can set up just the features you need. Local generation requires no API key or separate ComfyUI installation.
 
 > **First download?** Open the [latest release](https://github.com/coderxzh/Mise-Tela-Releases/releases/latest), expand **Assets**, and download only `Mise-Tela-Setup-<version>.exe`. Model weights are separate. You can skip the source archives, update manifest, delta packages and optional accelerator archive.
+
+[![The infinite canvas and Agent sidebar with character and prop references](assets/screenshots/canvas.webp)](assets/screenshots/canvas.webp)
+
+| Recent projects and generation history | Asset library |
+| :---: | :---: |
+| [![Recent projects and generation history](assets/screenshots/projects.webp)](assets/screenshots/projects.webp) | [![Asset library](assets/screenshots/library.webp)](assets/screenshots/library.webp) |
+| **Qwen Image 2.1 angle controls** | **MiniMax H3 video settings** |
+| [![Qwen Image 2.1 angle controls](assets/screenshots/angles.webp)](assets/screenshots/angles.webp) | [![MiniMax H3 video settings](assets/screenshots/video.webp)](assets/screenshots/video.webp) |
+
+## Setup with an AI agent
+
+[Installation skill](skills/install-mise-tela/SKILL.md) · [Model downloads and SHA-256 checksums](skills/install-mise-tela/references/models.csv)
+
+For an external agent that can read links, paste the request below. The guide is written in Chinese and asks the agent to respond in your language. If your agent supports local skills, import the complete [install-mise-tela folder](skills/install-mise-tela) and invoke `$install-mise-tela`.
+
+> Read https://raw.githubusercontent.com/coderxzh/Mise-Tela-Releases/main/skills/install-mise-tela/SKILL.md and its model list. Help me set up Mise-Tela on Windows. Check my VRAM, system RAM and free disk space first. Recommend one H3 variant and list missing files, download size and destination folders. Wait for my approval before downloading or installing.
 
 ## Installation and upgrades
 
