@@ -1,6 +1,6 @@
 # Mise-Tela · An infinite canvas for local AI
 
-[简体中文](README.md) · **English**　|　[Download for Windows x64](https://github.com/coderxzh/Mise-Tela-Releases/releases/latest) · [AI setup](#setup-with-an-ai-agent) · [Installation](#installation-and-upgrades) · [First video](#generate-your-first-video) · [Image models](#create-and-edit-images) · [Troubleshooting](#troubleshooting)
+[简体中文](README.md) · **English**　|　[Download for Windows x64](https://github.com/coderxzh/Mise-Tela-Releases/releases/latest) · [AI setup](#setup-with-an-ai-agent) · [Models](#model-downloads) · [Installation](#installation-and-upgrades) · [First video](#generate-your-first-video) · [Image models](#create-and-edit-images) · [Troubleshooting](#troubleshooting)
 
 Create an image with **MOSS Image**, edit it with **Qwen Image 2.1**, then connect it to a **MiniMax H3** video node on the same canvas. Tela runs video inference on your PC. You can set up just the features you need. Local generation requires no API key or separate ComfyUI installation.
 
@@ -16,11 +16,11 @@ Create an image with **MOSS Image**, edit it with **Qwen Image 2.1**, then conne
 
 ## Setup with an AI agent
 
-[Installation skill](skills/install-mise-tela/SKILL.md) · [Model downloads and SHA-256 checksums](skills/install-mise-tela/references/models.csv)
+[Installation skill](skills/install-mise-tela/SKILL.md) · [Model downloads](#model-downloads) · [Checksums](skills/install-mise-tela/SKILL.md#模型直链与校验)
 
 For an external agent that can read links, paste the request below. The guide is written in Chinese and asks the agent to respond in your language. If your agent supports local skills, import the complete [install-mise-tela folder](skills/install-mise-tela) and invoke `$install-mise-tela`.
 
-> Read https://raw.githubusercontent.com/coderxzh/Mise-Tela-Releases/main/skills/install-mise-tela/SKILL.md and its model list. Help me set up Mise-Tela on Windows. Check my VRAM, system RAM and free disk space first. Recommend one H3 variant and list missing files, download size and destination folders. Wait for my approval before downloading or installing.
+> Read https://raw.githubusercontent.com/coderxzh/Mise-Tela-Releases/main/skills/install-mise-tela/SKILL.md including the model links. Help me set up Mise-Tela on Windows. Check my VRAM, system RAM and free disk space first. Recommend one H3 variant and list missing files, download size and destination folders. Wait for my approval before downloading or installing.
 
 ## Installation and upgrades
 
@@ -64,7 +64,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\Mise-Tela-Setup-1.1.37.exe'
 
 ## Generate your first video
 
-1. Open **Settings → General** (设置 → 常规设置) and select **MiniMaxH3**. With the default checkpoint directory selected, click **Download or verify H3 INT4** (下载或校验 H3 INT4) or the INT8 equivalent. The app checks existing files and downloads missing weights from third-party providers.
+1. Download the four files under [Model downloads](#model-downloads) and place them in the indicated folders. Alternatively, with the default checkpoint directory, use **Settings → General → MiniMaxH3 → Download or verify H3 INT4 / INT8** (下载或校验 H3). The built-in download source may differ.
 2. Select the **Ref2VA** checkpoint. Expand **Companion models** (配套模型) and confirm that the checkpoint, text encoder, video VAE and audio VAE are present. Set the VRAM budget (显存预算) to Auto (自动).
 3. If you have no accelerator, select **No acceleration LoRA** (不使用加速 LoRA). Click **Start Tela** (启动 Tela). Create a project and add a **Video generation** (视频生成) node to the canvas.
 4. Try **16:9, 480P, 5 seconds** with upscaling (高清) off. Without an acceleration LoRA, set the sampling steps manually, for example to **20**. For a recognized accelerator below, you can use Auto.
@@ -73,36 +73,70 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\Mise-Tela-Setup-1.1.37.exe'
 > Thin mist hangs over a lake at sunrise. A red boat glides slowly from left to right, trailing small ripples. The camera follows smoothly as distant hills emerge from the mist. Gentle water sounds accompany the scene.
 
 Choose 480P, 720P, 900P or 1080P for clips of 3–30 seconds. References are limited to 9 images, 3 videos and 3 audio clips, with **12 items in total**. Each video or audio clip must be 2–15 seconds long. The combined video duration and combined audio duration must each stay within 15 seconds. See the [MiniMax H3 prompting guide](https://github.com/MiniMax-AI/MiniMax-H3/tree/main/skills/h3-prompt-writing).
+## Model downloads
 
-### Manual H3 downloads and optional accelerators
+Use **ModelScope** first in mainland China. Hugging Face is an alternative for the same file. Pick one source per row. Some ModelScope mirrors are community uploads, checked against the original file size and SHA-256 metadata. Follow upstream licenses. All paths are relative to the model root, normally `D:\Mise-Tela\models`.
 
-Use these paths relative to `models` if you already have the files or use a custom directory. The INT4 checkpoint is under `dit` on the download site. Place it in `diffusion_models/MiniMaxH3` locally. Both checkpoints can use the INT4 text encoder. You need only one encoder and both VAEs.
+### MiniMax H3 video
 
-| Source | Destination | Example file |
+Pick H4 or H8, then add HT, HV and HA. Both checkpoints work with the same INT4 text encoder. You need four files in total.
+
+| File | Save under `models/` | Download |
 | --- | --- | --- |
-| [H3 INT4](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4/tree/main) | `diffusion_models/MiniMaxH3` | `minimax-h3-ref2va-int4.safetensors` |
-| Same INT4 source | `text_encoders/MiniMaxH3` | `qwen3vl_32b_minimax_h3_int4.safetensors` |
-| [H3 INT8](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main) | `diffusion_models/MiniMaxH3` | `minimax_h3_ref2va_pruned_int8_convrot.safetensors` |
-| Same INT8 source | `text_encoders/MiniMaxH3` | `qwen3vl_32b_minimax_h3_int8_convrot.safetensors` |
-| [Required for both](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/vae) | `vae/MiniMaxH3` | `minimax_h3_video_vae_int8_convrot.safetensors` and `minimax_h3_audio_vae_fp32.safetensors` |
+| **H4** · H3 Ref2VA INT4<br>10.97 GiB | `diffusion_models/MiniMaxH3/minimax-h3-ref2va-int4.safetensors` | [ModelScope](https://modelscope.cn/models/llm416101531/MiniMax-H3-INT4/resolve/master/dit/minimax-h3-ref2va-int4.safetensors) · [Hugging Face](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4/resolve/8d84e5ea06fcb341efb78478c2f5a947452f34d9/dit/minimax-h3-ref2va-int4.safetensors) |
+| **H8** · H3 Ref2VA INT8<br>19.53 GiB | `diffusion_models/MiniMaxH3/minimax_h3_ref2va_pruned_int8_convrot.safetensors` | [ModelScope](https://modelscope.cn/models/Comfy-Org/MiniMax-H3/resolve/master/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors) |
+| **HT** · Qwen3-VL 32B INT4<br>13.71 GiB | `text_encoders/MiniMaxH3/qwen3vl_32b_minimax_h3_int4.safetensors` | [ModelScope](https://modelscope.cn/models/llm416101531/MiniMax-H3-INT4/resolve/master/text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors) · [Hugging Face](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors) |
+| **HV** · Video VAE<br>2.62 GiB | `vae/MiniMaxH3/minimax_h3_video_vae_int8_convrot.safetensors` | [ModelScope](https://modelscope.cn/models/Comfy-Org/MiniMax-H3/resolve/master/vae/minimax_h3_video_vae_int8_convrot.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors) |
+| **HA** · Audio VAE<br>0.56 GiB | `vae/MiniMaxH3/minimax_h3_audio_vae_fp32.safetensors` | [ModelScope](https://modelscope.cn/models/Comfy-Org/MiniMax-H3/resolve/master/vae/minimax_h3_audio_vae_fp32.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors) |
 
-For faster sampling, choose **one** accelerator below. Put it in `loras/MiniMaxH3/acceleration` and select it in **Acceleration** (加速方案). Keep creative LoRAs one level up in `loras/MiniMaxH3` and set their individual weights in the node's LoRA menu.
+### Optional acceleration LoRAs
 
-- [Pika H3 Flex](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/loras) — use `pika_h3_flex_ref2va_v1_bf16.safetensors` with 6 steps.
-- [LightX2V Fusion Lite](https://huggingface.co/lightx2v/Minimax-H3-Turbo-Fusion/tree/main/pruned) — choose a 4-step or 8-step file ending in `lite_r32_pruned_comfyui.safetensors`. Match the step count to the file.
+Choose just one file. Select the matching accelerator and use Auto for the step count. Store creative LoRAs one level up and set their weights on the node.
+
+| File | Save under `models/` | Download |
+| --- | --- | --- |
+| **L4** · Fusion Lite 4 steps<br>0.76 GiB | `loras/MiniMaxH3/acceleration/minimax_h3_ref2v_turbo_fusion_4step_v1.0_lite_r32_pruned_comfyui.safetensors` | [ModelScope](https://modelscope.cn/models/lightx2v/Minimax-H3-Turbo-Fusion/resolve/master/pruned/minimax_h3_ref2v_turbo_fusion_4step_v1.0_lite_r32_pruned_comfyui.safetensors) · [Hugging Face](https://huggingface.co/lightx2v/Minimax-H3-Turbo-Fusion/resolve/main/pruned/minimax_h3_ref2v_turbo_fusion_4step_v1.0_lite_r32_pruned_comfyui.safetensors) |
+| **L8** · Fusion Lite 8 steps<br>0.76 GiB | `loras/MiniMaxH3/acceleration/minimax_h3_ref2v_turbo_fusion_8step_v1.0_lite_r32_pruned_comfyui.safetensors` | [ModelScope](https://modelscope.cn/models/lightx2v/Minimax-H3-Turbo-Fusion/resolve/master/pruned/minimax_h3_ref2v_turbo_fusion_8step_v1.0_lite_r32_pruned_comfyui.safetensors) · [Hugging Face](https://huggingface.co/lightx2v/Minimax-H3-Turbo-Fusion/resolve/main/pruned/minimax_h3_ref2v_turbo_fusion_8step_v1.0_lite_r32_pruned_comfyui.safetensors) |
+| **P6** · Pika Flex 6 steps<br>1.82 GiB | `loras/MiniMaxH3/acceleration/pika_h3_flex_ref2va_comfy_bf16.safetensors` | [ModelScope](https://modelscope.cn/models/Pika-Labs/Pika-H3-Flex/resolve/master/comfy/loras/pika_h3_flex_ref2va_comfy_bf16.safetensors) · [Hugging Face](https://huggingface.co/Pika-Labs/Pika-H3-Flex/resolve/main/comfy/loras/pika_h3_flex_ref2va_comfy_bf16.safetensors) |
+| **A4** · AnyFlow 2 4 steps<br>2.59 GiB | `loras/MiniMaxH3/acceleration/anyflow2_h3_ref2va_33b_4step_bf16.safetensors` | [ModelScope](https://modelscope.cn/models/manateelazycat/AnyFlow2-H3-safetensors/resolve/master/anyflow2_h3_ref2va_33b_4step_bf16.safetensors) · [Hugging Face](https://huggingface.co/sfumato-ai/AnyFlow2-H3-safetensors/resolve/main/anyflow2_h3_ref2va_33b_4step_bf16.safetensors) |
+
+### MOSS Image generation
+
+Choose MS or MB, plus MT and MV. Start with MS.
+
+| File | Save under `models/` | Download |
+| --- | --- | --- |
+| **MS** · SFT INT8<br>5.04 GiB | `diffusion_models/MOSS/moss_image_sft_int8_convrot.safetensors` | [ModelScope](https://modelscope.cn/models/Comfy-Org/MOSS-Image/resolve/master/diffusion_models/moss_image_sft_int8_convrot.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/diffusion_models/moss_image_sft_int8_convrot.safetensors) |
+| **MB** · SFT BF16<br>9.47 GiB | `diffusion_models/MOSS/moss_image_sft_bf16.safetensors` | [ModelScope](https://modelscope.cn/models/Comfy-Org/MOSS-Image/resolve/master/diffusion_models/moss_image_sft_bf16.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/diffusion_models/moss_image_sft_bf16.safetensors) |
+| **MT** · Qwen3.5 9B<br>9.08 GiB | `text_encoders/MOSS/qwen3.5_9b_int8_convrot.safetensors` | [ModelScope](https://modelscope.cn/models/Comfy-Org/MOSS-Image/resolve/master/text_encoders/qwen3.5_9b_int8_convrot.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/text_encoders/qwen3.5_9b_int8_convrot.safetensors) |
+| **MV** · Flux2 VAE<br>0.31 GiB | `vae/MOSS/flux2-vae.safetensors` | [ModelScope](https://modelscope.cn/models/Comfy-Org/MOSS-Image/resolve/master/vae/flux2-vae.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/vae/flux2-vae.safetensors) |
+
+### Qwen Image 2.1 editing
+
+Select QT, QS or QB, plus QE and QV. Choose QT for speed or QS for the standard model.
+
+| File | Save under `models/` | Download |
+| --- | --- | --- |
+| **QT** · Turbo INT8<br>6.76 GiB | `diffusion_models/QwenImage2.1/qwen_image_2.1_turbo_int8_convrot.safetensors` | [ModelScope](https://modelscope.cn/models/Comfy-Org/Qwen-Image-2.1/resolve/master/diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors) |
+| **QS** · Standard INT8<br>6.76 GiB | `diffusion_models/QwenImage2.1/qwen_image_2.1_int8_convrot.safetensors` | [ModelScope](https://modelscope.cn/models/Comfy-Org/Qwen-Image-2.1/resolve/master/diffusion_models/qwen_image_2.1_int8_convrot.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors) |
+| **QB** · Turbo BF16<br>13.25 GiB | `diffusion_models/QwenImage2.1/qwen_image_2.1_turbo_bf16.safetensors` | [ModelScope](https://modelscope.cn/models/Comfy-Org/Qwen-Image-2.1/resolve/master/diffusion_models/qwen_image_2.1_turbo_bf16.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_turbo_bf16.safetensors) |
+| **QE** · Qwen3-VL 8B<br>8.71 GiB | `text_encoders/QwenImage2.1/qwen3vl_8b_int8_convrot.safetensors` | [ModelScope](https://modelscope.cn/models/Comfy-Org/Qwen-Image-2.1/resolve/master/text_encoders/qwen3vl_8b_int8_convrot.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors) |
+| **QV** · Qwen VAE<br>0.63 GiB | `vae/QwenImage2.1/qwen_image_2.1_vae_bf16.safetensors` | [ModelScope](https://modelscope.cn/models/Comfy-Org/Qwen-Image-2.1/resolve/master/vae/qwen_image_2.1_vae_bf16.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors) |
+
+### Optional upscaling
+
+For video, use HD and save it exactly as listed, dropping `_v1` or `_conv_v1`. For images, use SD and SV. SD uses the third-party HF Mirror because no identical ModelScope copy was verified.
+
+| File | Save under `models/` | Download |
+| --- | --- | --- |
+| **HD** · H3 latent upscaler<br>0.64 GiB | `latent_upscale_models/MiniMaxH3/minimax_h3_latent_upscaler_3d_bf16.safetensors` | [ModelScope](https://modelscope.cn/models/ZhuYichuan/tela-models/resolve/master/latent_upscale_models/minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/latent_upscale_models/minimax_h3_latent_upscaler_3d_v1_bf16.safetensors) |
+| **SD** · SeedVR2 7B FP8<br>7.88 GiB | `SEEDVR2/seedvr2_ema_7b_fp8_e4m3fn_mixed_block35_fp16.safetensors` | [HF Mirror](https://hf-mirror.com/AInVFX/SeedVR2_comfyUI/resolve/main/seedvr2_ema_7b_fp8_e4m3fn_mixed_block35_fp16.safetensors) · [Hugging Face](https://huggingface.co/AInVFX/SeedVR2_comfyUI/resolve/main/seedvr2_ema_7b_fp8_e4m3fn_mixed_block35_fp16.safetensors) |
+| **SV** · SeedVR2 VAE<br>0.47 GiB | `SEEDVR2/ema_vae_fp16.safetensors` | [ModelScope](https://modelscope.cn/models/numz/SeedVR2_comfyUI/resolve/master/ema_vae_fp16.safetensors) · [Hugging Face](https://huggingface.co/numz/SeedVR2_comfyUI/resolve/main/ema_vae_fp16.safetensors) |
 
 ## Create and edit images
 
-Download **three files** from the row for the feature you need. Keep the filenames and use the family subfolder under each category. For example, the MOSS checkpoint goes in `models/diffusion_models/MOSS/`.
-
-| Source and family folder | Checkpoint · `diffusion_models` | Text encoder · `text_encoders` | VAE · `vae` |
-| --- | --- | --- | --- |
-| [MOSS Image](https://huggingface.co/Comfy-Org/MOSS-Image/tree/main) · `MOSS` | `moss_image_sft_int8_convrot.safetensors` | `qwen3.5_9b_int8_convrot.safetensors` | `flux2-vae.safetensors` |
-| [Qwen Image 2.1](https://huggingface.co/Comfy-Org/Qwen-Image-2.1/tree/main) · `QwenImage2.1` | `qwen_image_2.1_turbo_int8_convrot.safetensors` or `qwen_image_2.1_int8_convrot.safetensors` | `qwen3vl_8b_int8_convrot.safetensors` | `qwen_image_2.1_vae_bf16.safetensors` |
-
 - **Text to image** — select the MOSS checkpoint in General settings, add an Image generation node (图像生成), and enter a prompt. Start with one 1K image. No reference image is required.
 - **Image editing** — select Qwen Image 2.1, import an image, connect it to an Image editing node (图像编辑) and set the aspect ratio to Auto. Try “Change the background to a beach on an overcast day. Keep the subject, clothing and composition unchanged.”
-- **Optional upscaling** — for 2K / 4K images, place the [SeedVR2 checkpoint `seedvr2_ema_7b_fp8_e4m3fn_mixed_block35_fp16.safetensors`](https://huggingface.co/AInVFX/SeedVR2_comfyUI/tree/main) and [VAE `ema_vae_fp16.safetensors`](https://huggingface.co/numz/SeedVR2_comfyUI/tree/main) in `models/SEEDVR2`. Video upscaling uses a separate file, `minimax_h3_latent_upscaler_3d_bf16.safetensors`, in `models/latent_upscale_models/MiniMaxH3`.
 
 ## Where are models and projects stored?
 
