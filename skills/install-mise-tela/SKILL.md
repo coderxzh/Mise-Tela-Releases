@@ -37,7 +37,7 @@ nvidia-smi
 
 ## 计算文件清单和授权范围
 
-直接使用本手册末尾的「模型直链与校验」。每项路径均相对于模型根目录。优先使用团队在魔搭 ModelScope 发布的文件，其次用团队 Hugging Face 直链。没有魔搭地址时可用表内同仓库的 HF Mirror 备用链接。不要替换为个人账号的转存。只使用公开链接，不向镜像转发登录凭据。下载后核对字节数和 SHA-256。按下表选最少文件，排除已核对的本地副本。先说明选择理由、目标目录、缺件、下载量、峰值空间与下一步。大文件下载、运行安装器或更改环境前确认用户已授权对应动作。已有明确授权可直接继续。只请用户本人处理登录、许可和服务密钥。
+直接使用本手册末尾的「模型直链与校验」。每项路径均相对于模型根目录。优先用魔搭 ModelScope。没有魔搭地址时先用同仓库的第三方 HF Mirror 镜像，失败再用 Hugging Face 直链。不要替换为个人账号的转存。只使用公开链接，不向镜像转发登录凭据。下载后核对字节数和 SHA-256。按下表选最少文件，排除已核对的本地副本。先说明选择理由、目标目录、缺件、下载量、峰值空间与下一步。大文件下载、运行安装器或更改环境前确认用户已授权对应动作。已有明确授权可直接继续。只请用户本人处理登录、许可和服务密钥。
 
 | 功能 | 文件 ID | 选择规则 |
 | --- | --- | --- |
@@ -54,7 +54,7 @@ nvidia-smi
 
 1. 检查已装版本和程序目录，合适则复用。需要安装或升级时，从[最新稳定版](https://github.com/coderxzh/Mise-Tela-Releases/releases/latest)选与标签版本一致的 `Mise-Tela-Setup-版本号.exe`。可从 [GitHub Release API](https://api.github.com/repos/coderxzh/Mise-Tela-Releases/releases/latest) 读取对应附件的 `size` 和 `digest`，用 `Get-FileHash -Algorithm SHA256 -LiteralPath $installer` 核对。校验失败时停止安装。不要下载源码归档、差量包或可选加速 ZIP 来代替安装器。
 2. 升级前等队列完成，备份重要项目及设置并正常退出。1.1.36 及更早版本需用新版安装器覆盖原程序目录一次。1.1.37 起优先使用应用内更新。不要先卸载、降级或清空项目和模型目录。
-3. 首次安装请用户选择可写的专用程序目录，如 `D:\Mise-Tela\app`，自行阅读并决定是否同意《使用须知与免责声明》。不得代为同意。拒绝则停止安装。数据根目录有 D 盘时为 `D:\Mise-Tela`，否则为 `%APPDATA%\Mise-Tela\Tela`。通过「设置 → 常规设置」读取实际项目目录和模型目录，勿直接改写应用配置。运行中有任务时先等队列清空，修改路径前再停止 Tela。
+3. 首次安装请用户选择可写的专用程序目录，如 `D:\Mise-Tela\app`，自行阅读并决定是否同意《使用须知与免责声明》。拒绝或关闭声明时停止安装。若出现《模型下载与使用须知》，请用户本人阅读并确认后再下载，不得代为同意安装声明或模型须知。数据根目录有 D 盘时为 `D:\Mise-Tela`，否则为 `%APPDATA%\Mise-Tela\Tela`。通过「设置 → 常规设置」读取实际项目目录和模型目录，勿直接改写应用配置。运行中有任务时先等队列清空，修改路径前再停止 Tela。
 4. 默认根目录内 `models/diffusion_models`、`models/text_encoders`、`models/vae`、`models/loras` 各自包含 `MiniMaxH3`、`MOSS`、`QwenImage2.1`。加速文件在 `loras/MiniMaxH3/acceleration`，创作 LoRA 在各系列目录。自定义时从「模型目录 · 主模型与 LoRA」选择分类层。重映射手册中的主模型和 LoRA 前缀，编码器和 VAE 与 diffusion_models 同级。视频高清和 SEEDVR2 使用默认 models 下对应路径或已配置的 ComfyUI 同名路径。
 5. 已授权手动下载时只下载选定缺件，采用临时 .part 文件，校验长度和 Get-FileHash SHA256 后再放入目标路径。不要覆盖用户的不同版本或移动原工作流文件。网络暂时中断最多重试两次。遇到需要登录、哈希不符或空间不足时暂停该项并汇报，保留已有好文件。不要将自动下载和手动下载同时写入同一路径。
 
@@ -76,13 +76,13 @@ nvidia-smi
 
 ## 模型直链与校验
 
-仅列出原厂或项目团队发布的文件，包含团队转换的量化版。国内优先用魔搭，未列魔搭的文件请用 Hugging Face，连接困难时可用同仓库的第三方 HF Mirror 镜像。每行只下载一次，请遵守各模型的许可。按下方路径保存，核对大小和 SHA-256 后再加载。
+仅列出原厂或项目团队发布的文件，包含团队转换的量化版。国内优先用魔搭。未列魔搭的四项优先用第三方 HF Mirror 镜像，失败再用同仓库的 Hugging Face 直链。每行只下载一次，请遵守各模型的许可。按下方路径保存，核对大小和 SHA-256 后再加载。
 
 ### MiniMax H3 · 视频生成
 
 主模型 H4、H8 二选一，再下载 HT、HV、HA。共四个文件。两种主模型均可用 HT，不必再下载另一份编码器。
 
-**H4　H3 Ref2VA INT4**　[Hugging Face](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4/resolve/8d84e5ea06fcb341efb78478c2f5a947452f34d9/dit/minimax-h3-ref2va-int4.safetensors) · [HF Mirror](https://hf-mirror.com/sfumato-ai/MiniMax-H3-INT4/resolve/8d84e5ea06fcb341efb78478c2f5a947452f34d9/dit/minimax-h3-ref2va-int4.safetensors)
+**H4　H3 Ref2VA INT4**　[HF Mirror](https://hf-mirror.com/sfumato-ai/MiniMax-H3-INT4/resolve/8d84e5ea06fcb341efb78478c2f5a947452f34d9/dit/minimax-h3-ref2va-int4.safetensors) · [Hugging Face](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4/resolve/8d84e5ea06fcb341efb78478c2f5a947452f34d9/dit/minimax-h3-ref2va-int4.safetensors)
 
 - 保存为 `diffusion_models/MiniMaxH3/minimax-h3-ref2va-int4.safetensors`
 - 文件大小 11773627872 字节，SHA-256 为 `f058e417066074ff6d523c7ccfc839a5766b7721a78629d539b4881b71acff17`
@@ -92,7 +92,7 @@ nvidia-smi
 - 保存为 `diffusion_models/MiniMaxH3/minimax_h3_ref2va_pruned_int8_convrot.safetensors`
 - 文件大小 20970379616 字节，SHA-256 为 `9255f52b6677845ad238f20dfaafa94727053694127ab7f255c048f0f9365779`
 
-**HT　Qwen3-VL 32B INT4**　[Hugging Face](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors) · [HF Mirror](https://hf-mirror.com/sfumato-ai/MiniMax-H3-INT4/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors)
+**HT　Qwen3-VL 32B INT4**　[HF Mirror](https://hf-mirror.com/sfumato-ai/MiniMax-H3-INT4/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors) · [Hugging Face](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors)
 
 - 保存为 `text_encoders/MiniMaxH3/qwen3vl_32b_minimax_h3_int4.safetensors`
 - 文件大小 14725124160 字节，SHA-256 为 `55aa13b2a012ca32f09f1c898e93f66344f3b897559068d11733dabff6ac0a6b`
@@ -126,7 +126,7 @@ nvidia-smi
 - 保存为 `loras/MiniMaxH3/acceleration/pika_h3_flex_ref2va_comfy_bf16.safetensors`
 - 文件大小 1956172176 字节，SHA-256 为 `e4d058fbd027377b925a0ee607b514ddd9037873fee3afa05d73b302e6f7f8e1`
 
-**A4　AnyFlow 2 4 步**　[Hugging Face](https://huggingface.co/sfumato-ai/AnyFlow2-H3-safetensors/resolve/main/anyflow2_h3_ref2va_33b_4step_bf16.safetensors) · [HF Mirror](https://hf-mirror.com/sfumato-ai/AnyFlow2-H3-safetensors/resolve/main/anyflow2_h3_ref2va_33b_4step_bf16.safetensors)
+**A4　AnyFlow 2 4 步**　[HF Mirror](https://hf-mirror.com/sfumato-ai/AnyFlow2-H3-safetensors/resolve/main/anyflow2_h3_ref2va_33b_4step_bf16.safetensors) · [Hugging Face](https://huggingface.co/sfumato-ai/AnyFlow2-H3-safetensors/resolve/main/anyflow2_h3_ref2va_33b_4step_bf16.safetensors)
 
 - 保存为 `loras/MiniMaxH3/acceleration/anyflow2_h3_ref2va_33b_4step_bf16.safetensors`
 - 文件大小 2781163424 字节，SHA-256 为 `edd7064a18d9d491be483fae8474800cd3d9a60ef6295c9b2d46493448251262`
@@ -193,7 +193,7 @@ QT、QS、QB 三选一，再下载 QE、QV。优先速度用 QT，想试标准�
 
 视频高清只需 HD，保存时去掉文件名中的 `_v1`。图片高清需要 SD 和 SV。请将 SD 从 `seedvr2_7b_fp16.safetensors` 改名为 `seedvr2_ema_7b_fp16.safetensors`，与 SV 放在同一个 SEEDVR2 文件夹。已有可用的高清模型可继续使用。
 
-**HD　H3 潜空间放大**　[Hugging Face](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/latent_upscale_models/minimax_h3_latent_upscaler_3d_v1_bf16.safetensors) · [HF Mirror](https://hf-mirror.com/Comfy-Org/MiniMax-H3/resolve/main/latent_upscale_models/minimax_h3_latent_upscaler_3d_v1_bf16.safetensors)
+**HD　H3 潜空间放大**　[HF Mirror](https://hf-mirror.com/Comfy-Org/MiniMax-H3/resolve/main/latent_upscale_models/minimax_h3_latent_upscaler_3d_v1_bf16.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/latent_upscale_models/minimax_h3_latent_upscaler_3d_v1_bf16.safetensors)
 
 - 保存为 `latent_upscale_models/MiniMaxH3/minimax_h3_latent_upscaler_3d_bf16.safetensors`
 - 文件大小 690592992 字节，SHA-256 为 `4f57821f5837f32f7142b67d815606dbd7550f194e5c769f7d6c3f83b146a5e6`
