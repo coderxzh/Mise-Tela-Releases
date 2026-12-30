@@ -1,8 +1,10 @@
 # Mise-Tela · An infinite canvas for local AI
 
-[简体中文](README.md) · **English**　|　[Download for Windows x64](https://github.com/coderxzh/Mise-Tela-Releases/releases/latest) · [AI setup](#setup-with-an-ai-agent) · [Models](#model-downloads) · [Installation](#installation-and-upgrades) · [First video](#generate-your-first-video) · [Image models](#create-and-edit-images) · [Troubleshooting](#troubleshooting)
+[简体中文](README.md) · **English**　|　[Terms](#terms-of-use-and-disclaimer) · [Model notice](#model-download-and-use-notice) · [Download for Windows x64](https://github.com/coderxzh/Mise-Tela-Releases/releases/latest) · [AI setup](#setup-with-an-ai-agent) · [Models](#model-downloads) · [Installation](#installation-and-upgrades) · [First video](#generate-your-first-video) · [Image models](#create-and-edit-images) · [Troubleshooting](#troubleshooting)
 
 Create an image with **MOSS Image**, edit it with **Qwen Image 2.1**, then connect it to a **MiniMax H3** video node on the same canvas. Tela runs video inference on your PC. You can set up just the features you need. Local generation requires no API key or separate ComfyUI installation.
+
+> **Before starting**, read the [terms](#terms-of-use-and-disclaimer) and [model notice](#model-download-and-use-notice). An AI assistant must wait for your explicit acceptance before setup, then ask separately before downloading each batch of models.
 
 > **First download?** Open the [latest release](https://github.com/coderxzh/Mise-Tela-Releases/releases/latest), expand **Assets**, and download only `Mise-Tela-Setup-<version>.exe`. Model weights are separate. You can skip the source archives, update manifest, delta packages and optional accelerator archive.
 
@@ -14,13 +16,57 @@ Create an image with **MOSS Image**, edit it with **Qwen Image 2.1**, then conne
 | **Qwen Image 2.1 angle controls** | **MiniMax H3 video settings** |
 | [![Qwen Image 2.1 angle controls](assets/screenshots/angles.webp)](assets/screenshots/angles.webp) | [![MiniMax H3 video settings](assets/screenshots/video.webp)](assets/screenshots/video.webp) |
 
+## Terms of use and disclaimer
+
+### 1. Free for learning and exchange
+
+Mise-Tela is a free project for learning and sharing knowledge. You may not resell it for profit, including under another name, in a repackaged bundle, through paid downloads or by selling activation codes.
+
+### 2. Third-party model licenses
+
+The standard installer does not include model weights. You can download them separately from third-party repositories. The bundled edition includes some third-party models. Follow each publisher’s terms. Check the license before downloading, using, modifying or distributing a model, or using its outputs commercially. Free software does not imply free or commercial rights to third-party models.
+
+### 3. Prohibited content and conduct
+
+Do not use Mise-Tela to generate, edit or distribute illegal, pornographic or graphically violent content, or any content involving the sexual exploitation of minors. Do not use AI for fraud, impersonation, spreading false rumors, defamation or harassment. Do not create or share intimate images without the consent of those depicted.
+
+### 4. Rights to source materials and review of outputs
+
+Use only materials you have rights to use. Obtain any necessary authorization before using someone’s likeness, voice or personal information. Review your work, verify facts and check applicable rights before use or publication. Label AI-generated or synthetic content as required by law and the publishing platform. Do not deliberately remove, alter or conceal required labels.
+
+### 5. Local processing and privacy
+
+After the runtime and models are ready, you can generate images and videos offline. Local generation processes your materials, prompts and outputs on your computer without uploading them to the cloud. The developer cannot view your local work through the software.
+
+The standard installation checks for updates online at startup. Downloading updates, runtime components, engines or models also requires an internet connection. These operations do not upload your work.
+
+If you configure and use an optional online service for the assistant or prompt optimization, the relevant conversations, prompts and reference images are sent to your chosen provider as needed for your request. Check that you have the right to share them and review the provider’s privacy policy.
+
+### 6. Responsibility and limitations of liability
+
+You are legally responsible for the content you generate, use, publish or distribute. To the extent permitted by law, the developer is not liable for losses resulting from your unlawful conduct, infringement of others’ rights or violation of third-party model licenses.
+
+### 7. Accepting or declining
+
+Checking the box and choosing 同意并继续 confirms that you have read, understood and agreed to these terms. Choosing 不同意并退出, pressing Esc or closing the terms window exits the installer without installing the software.
+
+## Model download and use notice
+
+Models are provided by third parties. Downloads connect to model repositories or mirrors. Follow each model’s license and verify permission before commercial use, modification or redistribution.
+
+Do not generate or distribute illegal, pornographic or graphically violent content. Do not use AI to commit fraud, impersonate others or infringe their rights.
+
+Obtain permission for your materials, review your outputs, label AI-generated content as required and take legal responsibility for use and publication.
+
+> **Confirm each batch separately.** Review the selected models, sources and licenses before downloading. If prompted in the app, check the box yourself and choose 同意并下载. Choosing 不同意，返回 or closing the notice cancels the request. Review and accept the same rules and applicable licenses before using direct download links.
+
 ## Setup with an AI agent
 
 [Installation skill](skills/install-mise-tela/SKILL.md) · [Model downloads](#model-downloads) · [Checksums](skills/install-mise-tela/SKILL.md#模型直链与校验)
 
 For an external agent that can read links, paste the request below. The guide is written in Chinese and asks the agent to respond in your language. If your agent supports local skills, import the complete [install-mise-tela folder](skills/install-mise-tela) and invoke `$install-mise-tela`.
 
-> Read https://raw.githubusercontent.com/coderxzh/Mise-Tela-Releases/main/skills/install-mise-tela/SKILL.md including the model links. Help me set up Mise-Tela on Windows. Check my VRAM, system RAM and free disk space first. Recommend one H3 variant and list missing files, download size and destination folders. Wait for my approval before downloading or installing.
+> Read https://raw.githubusercontent.com/coderxzh/Mise-Tela-Releases/main/skills/install-mise-tela/SKILL.md including the model links. Help me set up Mise-Tela on Windows. Show the full terms and wait for my explicit acceptance before checking my computer or starting setup. Before downloading models, show the model notice, files, sources, licenses, sizes and destination folders. Wait for my separate approval of that batch. Do not accept terms on my behalf.
 
 ## Installation and upgrades
 
@@ -165,9 +211,3 @@ Change the project location in General settings. Each project has an `input` fol
 | Tela fails to start | Check the GPU driver, video runtime, all four model files and whether another program is using `127.0.0.1:18765` |
 | Out of memory or unusually slow generation | Close other GPU-intensive apps, try INT4, reduce duration and resolution, turn off upscaling, and check available RAM and cache drive space |
 | Interrupted setup or failed update | Check the connection and disk space. Resume setup under Local environment. You can also install the [latest release](https://github.com/coderxzh/Mise-Tela-Releases/releases/latest) over the existing app |
-
-## Privacy and terms
-
-Local image and video generation runs on your PC. Runtime downloads, model downloads and update checks use the network. **Agent and prompt optimization are optional.** Configure a service endpoint, API key and default model under Settings → LLM. When used, these features send prompts and relevant reference images to the selected service. Check the provider's data policy first.
-
-Mise-Tela is free for learning and exchange. Resale is prohibited. Obtain models separately and follow their licenses and the rights attached to any materials you use. Do not generate or distribute unlawful, pornographic, violent or infringing content. Review your outputs and label AI-generated content as required. Read the full terms (使用须知与免责声明) at the bottom of General settings.

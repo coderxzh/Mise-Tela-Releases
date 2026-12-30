@@ -1,4 +1,4 @@
 interface:
   display_name: "Mise-Tela 安装助手"
   short_description: "检查 Windows 显存和内存，配置视频与图像模型并验证首个项目"
-  default_prompt: "请用 $install-mise-tela 先询问我的显卡、显存、内存和可用磁盘空间，再帮我选模型、配置 Mise-Tela 并试生成。"
+  default_prompt: "请使用 $install-mise-tela 帮我安装 Mise-Tela。请先完整展示《使用须知与免责声明》，等我明确同意后再询问电脑配置并推荐模型。下载模型前请列出本次文件、来源、许可、大小和保存位置，展示《模型下载与使用须知》，等我另行同意。不要替我勾选。"
