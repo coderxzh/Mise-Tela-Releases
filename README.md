@@ -64,7 +64,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\Mise-Tela-Setup-1.1.37.exe'
 
 ## 第一次生成视频
 
-1. 按[模型下载](#模型下载)中的 MiniMax H3 表格下载四个文件并放到指定目录。使用默认主模型目录时，也可以在「设置 → 常规设置 → MiniMaxH3」点击「下载或校验 H3 INT4 / INT8」。应用内置下载与手册直链的来源可能不同。
+1. 按[模型下载](#模型下载)中的 MiniMax H3 表格下载四个文件，保存到指定目录。1.1.39 及更早版本的内置下载地址可能不同，建议直接使用下表链接。
 2. 选择对应的 **Ref2VA** 主模型，展开「配套模型」，检查主模型、文本编码器、视频 VAE、音频 VAE 都已找到。显存预算先选「自动」。
 3. 没有加速模型时，选择「不使用加速 LoRA」。点击 **启动 Tela**。新建项目，在画布添加「视频生成」节点。
 4. 选 **16:9、480P、5 秒**，先关闭「高清」。无加速 LoRA 时请手动设置生成步数，例如 **20 步**。使用下方已识别的加速方案时可选「自动」。
@@ -75,7 +75,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\Mise-Tela-Setup-1.1.37.exe'
 视频支持 480P、720P、900P、1080P 和 3–30 秒。多参考最多 9 张图片、3 段视频和 3 段音频，**总数不超过 12**。音视频每段 2–15 秒，视频、音频各自合计不超过 15 秒。参阅 [MiniMax H3 提示词指南](https://github.com/MiniMax-AI/MiniMax-H3/tree/main/skills/h3-prompt-writing)。
 ## 模型下载
 
-**国内优先点击「魔搭」**，连接失败再用 Hugging Face。每行的两个链接是同一文件，下载一次即可。部分魔搭文件由社区同步，已比对来源文件大小和 SHA-256。请遵守原模型许可。保存路径从模型根目录算起，默认根目录为 `D:\Mise-Tela\models`。
+仅列出原厂或项目团队发布的文件，包含团队转换的量化版。国内优先用魔搭，未列魔搭的文件请用 Hugging Face，连接困难时可用同仓库的第三方 HF Mirror 镜像。每行只下载一次，请遵守各模型的许可。保存路径相对于模型根目录，默认为 `D:\Mise-Tela\models`。
 
 ### MiniMax H3 · 视频生成
 
@@ -83,9 +83,9 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\Mise-Tela-Setup-1.1.37.exe'
 
 | 文件 | 保存路径（相对 `models/`） | 下载 |
 | --- | --- | --- |
-| **H4** · H3 Ref2VA INT4<br>10.97 GiB | `diffusion_models/MiniMaxH3/minimax-h3-ref2va-int4.safetensors` | [魔搭](https://modelscope.cn/models/llm416101531/MiniMax-H3-INT4/resolve/master/dit/minimax-h3-ref2va-int4.safetensors) · [Hugging Face](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4/resolve/8d84e5ea06fcb341efb78478c2f5a947452f34d9/dit/minimax-h3-ref2va-int4.safetensors) |
+| **H4** · H3 Ref2VA INT4<br>10.97 GiB | `diffusion_models/MiniMaxH3/minimax-h3-ref2va-int4.safetensors` | [Hugging Face](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4/resolve/8d84e5ea06fcb341efb78478c2f5a947452f34d9/dit/minimax-h3-ref2va-int4.safetensors) · [HF Mirror](https://hf-mirror.com/sfumato-ai/MiniMax-H3-INT4/resolve/8d84e5ea06fcb341efb78478c2f5a947452f34d9/dit/minimax-h3-ref2va-int4.safetensors) |
 | **H8** · H3 Ref2VA INT8<br>19.53 GiB | `diffusion_models/MiniMaxH3/minimax_h3_ref2va_pruned_int8_convrot.safetensors` | [魔搭](https://modelscope.cn/models/Comfy-Org/MiniMax-H3/resolve/master/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors) |
-| **HT** · Qwen3-VL 32B INT4<br>13.71 GiB | `text_encoders/MiniMaxH3/qwen3vl_32b_minimax_h3_int4.safetensors` | [魔搭](https://modelscope.cn/models/llm416101531/MiniMax-H3-INT4/resolve/master/text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors) · [Hugging Face](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors) |
+| **HT** · Qwen3-VL 32B INT4<br>13.71 GiB | `text_encoders/MiniMaxH3/qwen3vl_32b_minimax_h3_int4.safetensors` | [Hugging Face](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors) · [HF Mirror](https://hf-mirror.com/sfumato-ai/MiniMax-H3-INT4/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors) |
 | **HV** · 视频 VAE<br>2.62 GiB | `vae/MiniMaxH3/minimax_h3_video_vae_int8_convrot.safetensors` | [魔搭](https://modelscope.cn/models/Comfy-Org/MiniMax-H3/resolve/master/vae/minimax_h3_video_vae_int8_convrot.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors) |
 | **HA** · 音频 VAE<br>0.56 GiB | `vae/MiniMaxH3/minimax_h3_audio_vae_fp32.safetensors` | [魔搭](https://modelscope.cn/models/Comfy-Org/MiniMax-H3/resolve/master/vae/minimax_h3_audio_vae_fp32.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors) |
 
@@ -98,15 +98,16 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\Mise-Tela-Setup-1.1.37.exe'
 | **L4** · Fusion Lite 4 步<br>0.76 GiB | `loras/MiniMaxH3/acceleration/minimax_h3_ref2v_turbo_fusion_4step_v1.0_lite_r32_pruned_comfyui.safetensors` | [魔搭](https://modelscope.cn/models/lightx2v/Minimax-H3-Turbo-Fusion/resolve/master/pruned/minimax_h3_ref2v_turbo_fusion_4step_v1.0_lite_r32_pruned_comfyui.safetensors) · [Hugging Face](https://huggingface.co/lightx2v/Minimax-H3-Turbo-Fusion/resolve/main/pruned/minimax_h3_ref2v_turbo_fusion_4step_v1.0_lite_r32_pruned_comfyui.safetensors) |
 | **L8** · Fusion Lite 8 步<br>0.76 GiB | `loras/MiniMaxH3/acceleration/minimax_h3_ref2v_turbo_fusion_8step_v1.0_lite_r32_pruned_comfyui.safetensors` | [魔搭](https://modelscope.cn/models/lightx2v/Minimax-H3-Turbo-Fusion/resolve/master/pruned/minimax_h3_ref2v_turbo_fusion_8step_v1.0_lite_r32_pruned_comfyui.safetensors) · [Hugging Face](https://huggingface.co/lightx2v/Minimax-H3-Turbo-Fusion/resolve/main/pruned/minimax_h3_ref2v_turbo_fusion_8step_v1.0_lite_r32_pruned_comfyui.safetensors) |
 | **P6** · Pika Flex 6 步<br>1.82 GiB | `loras/MiniMaxH3/acceleration/pika_h3_flex_ref2va_comfy_bf16.safetensors` | [魔搭](https://modelscope.cn/models/Pika-Labs/Pika-H3-Flex/resolve/master/comfy/loras/pika_h3_flex_ref2va_comfy_bf16.safetensors) · [Hugging Face](https://huggingface.co/Pika-Labs/Pika-H3-Flex/resolve/main/comfy/loras/pika_h3_flex_ref2va_comfy_bf16.safetensors) |
-| **A4** · AnyFlow 2 4 步<br>2.59 GiB | `loras/MiniMaxH3/acceleration/anyflow2_h3_ref2va_33b_4step_bf16.safetensors` | [魔搭](https://modelscope.cn/models/manateelazycat/AnyFlow2-H3-safetensors/resolve/master/anyflow2_h3_ref2va_33b_4step_bf16.safetensors) · [Hugging Face](https://huggingface.co/sfumato-ai/AnyFlow2-H3-safetensors/resolve/main/anyflow2_h3_ref2va_33b_4step_bf16.safetensors) |
+| **A4** · AnyFlow 2 4 步<br>2.59 GiB | `loras/MiniMaxH3/acceleration/anyflow2_h3_ref2va_33b_4step_bf16.safetensors` | [Hugging Face](https://huggingface.co/sfumato-ai/AnyFlow2-H3-safetensors/resolve/main/anyflow2_h3_ref2va_33b_4step_bf16.safetensors) · [HF Mirror](https://hf-mirror.com/sfumato-ai/AnyFlow2-H3-safetensors/resolve/main/anyflow2_h3_ref2va_33b_4step_bf16.safetensors) |
 
 ### MOSS Image · 文生图
 
-MS、MB 二选一，再下载 MT、MV。首次使用建议 MS。
+标准版选 MS 或 MB，再加 MT、MV，建议 50 步。**8 步组合**用 MS + MT + MV + M8。M8 是 DiffSynth-Studio 的加速 LoRA，不能单独使用。仅当模型列表显示「MOSS INT8 + DiffSynth · 8 步」时选择该组合，无需再手动叠加 M8。旧版没有该选项时先用标准版。
 
 | 文件 | 保存路径（相对 `models/`） | 下载 |
 | --- | --- | --- |
 | **MS** · SFT INT8<br>5.04 GiB | `diffusion_models/MOSS/moss_image_sft_int8_convrot.safetensors` | [魔搭](https://modelscope.cn/models/Comfy-Org/MOSS-Image/resolve/master/diffusion_models/moss_image_sft_int8_convrot.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/diffusion_models/moss_image_sft_int8_convrot.safetensors) |
+| **M8** · DiffSynth Turbo LoRA · 8 步<br>0.58 GiB | `loras/MOSS/acceleration/model-8steps.safetensors` | [魔搭](https://modelscope.cn/models/DiffSynth-Studio/MOSS-Image-SFT-TurboLoRA/resolve/master/model-8steps.safetensors) · [Hugging Face](https://huggingface.co/DiffSynth-Studio/MOSS-Image-SFT-TurboLoRA/resolve/main/model-8steps.safetensors) |
 | **MB** · SFT BF16<br>9.47 GiB | `diffusion_models/MOSS/moss_image_sft_bf16.safetensors` | [魔搭](https://modelscope.cn/models/Comfy-Org/MOSS-Image/resolve/master/diffusion_models/moss_image_sft_bf16.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/diffusion_models/moss_image_sft_bf16.safetensors) |
 | **MT** · Qwen3.5 9B<br>9.08 GiB | `text_encoders/MOSS/qwen3.5_9b_int8_convrot.safetensors` | [魔搭](https://modelscope.cn/models/Comfy-Org/MOSS-Image/resolve/master/text_encoders/qwen3.5_9b_int8_convrot.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/text_encoders/qwen3.5_9b_int8_convrot.safetensors) |
 | **MV** · Flux2 VAE<br>0.31 GiB | `vae/MOSS/flux2-vae.safetensors` | [魔搭](https://modelscope.cn/models/Comfy-Org/MOSS-Image/resolve/master/vae/flux2-vae.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/vae/flux2-vae.safetensors) |
@@ -125,13 +126,13 @@ QT、QS、QB 三选一，再下载 QE、QV。优先速度用 QT，想试标准�
 
 ### 高清放大 · 可选
 
-视频高清只需 HD。下载后按本文给出的名称保存，去掉来源文件名中的 `_v1` 或 `_conv_v1`。图片高清需要 SD 和 SV，SD 暂无核实过的魔搭同版本，提供第三方 HF Mirror 镜像。
+视频高清只需 HD，保存时去掉文件名中的 `_v1`。图片高清需要 SD 和 SV。请将 SD 从 `seedvr2_7b_fp16.safetensors` 改名为 `seedvr2_ema_7b_fp16.safetensors`，与 SV 放在同一个 SEEDVR2 文件夹。已有可用的高清模型可继续使用。
 
 | 文件 | 保存路径（相对 `models/`） | 下载 |
 | --- | --- | --- |
-| **HD** · H3 潜空间放大<br>0.64 GiB | `latent_upscale_models/MiniMaxH3/minimax_h3_latent_upscaler_3d_bf16.safetensors` | [魔搭](https://modelscope.cn/models/ZhuYichuan/tela-models/resolve/master/latent_upscale_models/minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/latent_upscale_models/minimax_h3_latent_upscaler_3d_v1_bf16.safetensors) |
-| **SD** · SeedVR2 7B FP8<br>7.88 GiB | `SEEDVR2/seedvr2_ema_7b_fp8_e4m3fn_mixed_block35_fp16.safetensors` | [HF Mirror](https://hf-mirror.com/AInVFX/SeedVR2_comfyUI/resolve/main/seedvr2_ema_7b_fp8_e4m3fn_mixed_block35_fp16.safetensors) · [Hugging Face](https://huggingface.co/AInVFX/SeedVR2_comfyUI/resolve/main/seedvr2_ema_7b_fp8_e4m3fn_mixed_block35_fp16.safetensors) |
-| **SV** · SeedVR2 VAE<br>0.47 GiB | `SEEDVR2/ema_vae_fp16.safetensors` | [魔搭](https://modelscope.cn/models/numz/SeedVR2_comfyUI/resolve/master/ema_vae_fp16.safetensors) · [Hugging Face](https://huggingface.co/numz/SeedVR2_comfyUI/resolve/main/ema_vae_fp16.safetensors) |
+| **HD** · H3 潜空间放大<br>0.64 GiB | `latent_upscale_models/MiniMaxH3/minimax_h3_latent_upscaler_3d_bf16.safetensors` | [Hugging Face](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/latent_upscale_models/minimax_h3_latent_upscaler_3d_v1_bf16.safetensors) · [HF Mirror](https://hf-mirror.com/Comfy-Org/MiniMax-H3/resolve/main/latent_upscale_models/minimax_h3_latent_upscaler_3d_v1_bf16.safetensors) |
+| **SD** · SeedVR2 7B FP16<br>15.35 GiB | `SEEDVR2/seedvr2_ema_7b_fp16.safetensors` | [魔搭](https://modelscope.cn/models/Comfy-Org/SeedVR2/resolve/master/diffusion_models/seedvr2_7b_fp16.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/diffusion_models/seedvr2_7b_fp16.safetensors) |
+| **SV** · SeedVR2 VAE<br>0.47 GiB | `SEEDVR2/ema_vae_fp16.safetensors` | [魔搭](https://modelscope.cn/models/Comfy-Org/SeedVR2/resolve/master/vae/ema_vae_fp16.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/vae/ema_vae_fp16.safetensors) |
 
 ## 文生图与图像编辑
 

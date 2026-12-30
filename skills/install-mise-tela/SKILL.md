@@ -37,16 +37,16 @@ nvidia-smi
 
 ## 计算文件清单和授权范围
 
-直接使用本手册末尾的「模型直链与校验」。每项路径均相对于模型根目录。中国大陆默认先用魔搭 ModelScope，SD 使用第三方 HF Mirror。连接失败再尝试同项 Hugging Face 原地址。不同来源对应同一份权重，不重复下载。只使用公开链接，不向镜像转发登录凭据。下载后核对字节数和 SHA-256。按下表选最少文件，排除已核对的本地副本。先说明选择理由、目标目录、缺件、下载量、峰值空间与下一步。大文件下载、运行安装器或更改环境前确认用户已授权对应动作。已有明确授权可直接继续。只请用户本人处理登录、许可和服务密钥。
+直接使用本手册末尾的「模型直链与校验」。每项路径均相对于模型根目录。优先使用团队在魔搭 ModelScope 发布的文件，其次用团队 Hugging Face 直链。没有魔搭地址时可用表内同仓库的 HF Mirror 备用链接。不要替换为个人账号的转存。只使用公开链接，不向镜像转发登录凭据。下载后核对字节数和 SHA-256。按下表选最少文件，排除已核对的本地副本。先说明选择理由、目标目录、缺件、下载量、峰值空间与下一步。大文件下载、运行安装器或更改环境前确认用户已授权对应动作。已有明确授权可直接继续。只请用户本人处理登录、许可和服务密钥。
 
 | 功能 | 文件 ID | 选择规则 |
 | --- | --- | --- |
 | H3 视频 | H4 或 H8，另加 HT、HV、HA | 分别为主模型、32B 编码器、视频 VAE、音频 VAE。两种主模型共用后三份。约 27.9 或 36.4 GiB，建议数据盘留 60 或 75 GiB |
 | 加速 LoRA | L4、L8、P6、A4 选一 | LightX2V Fusion Lite 4/8 步、Pika H3 Flex 6 步、AnyFlow 2 4 步。首选 L4，画布自动步数 |
-| MOSS | MS 或 MB，另加 MT、MV | SFT INT8 或 BF16，9B 编码器和 Flux2 VAE。**由用户自行下载三项**，把具体直链、目标位置发给用户，继续其他可做工作 |
+| MOSS | MS 或 MB，加 MT、MV。MS 可另加 M8 | **由用户自行下载**。提供直链和目标路径。标准版 50 步，8 步组合需 MS、MT、MV、M8 四份文件 |
 | Qwen 编辑 | QT、QS 或 QB 三选一，另加 QE、QV | 优先 Turbo INT8，标准 INT8 选 QS，Turbo BF16 选 QB，8B 编码器和 Qwen VAE |
 | 视频高清 | HD | 仅按需，按本手册的目标文件名保存，须先核对该文件哈希 |
-| 图片高清 | SD、SV | 同目录完整组合，应用自带的图片环境含所需插件 |
+| 图片高清 | SD、SV | 同目录放置，SD 按清单改名，应用图片环境含所需插件 |
 
 原始模型卡 [OpenMOSS SFT](https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT)、[Qwen Turbo](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo)、[MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 用于核对授权和来源。配置请选清单中的兼容单文件。不能把分片、metadata.json、GGUF 或网页改名当作权重。
 
@@ -62,7 +62,7 @@ nvidia-smi
 
 **本地环境**　首次启动打开「配置本地环境 → 一键安装」。已完成时直接复用，中断后从「设置 → 常规设置 → 本地环境」继续。按需求也可单装图片或视频环境。完整环境建议预留 12 GiB，另计模型、缓存和成品。程序目录名为 `app` 时，`engines` 在它的同级，否则一般在程序目录内。下载优先国内线路，失败尝试其他来源。
 
-**视频**　检查应用检测到 Tela、FFmpeg 和 FFprobe。缺少时点击「仅安装视频环境」，无需修改系统 PATH。引擎和模型分开安装。默认使用下方直链补齐标准组合。用户选择应用内下载时，默认目录可点「下载或校验 H3 INT4」或「下载或校验 H3 INT8」，该按钮的来源可能不同。已有其他受支持的编码器或 VAE 时，先以设置中已识别的文件为准。选中主模型，展开「配套模型」确认三项。打开「加速模型文件夹」放入所选 LoRA，在「加速方案」选择，勿重复叠加。Spark 是开关。自备 MiniMax Turbo FP16 没有已核实的公开地址，勿伪造或重命名 NF4。未使用预设时手动指定匹配步数。点「启动 Tela」并检查「运行中」。启动失败检查本机 18765 端口，不强制结束陌生进程。
+**视频**　检查应用检测到 Tela、FFmpeg 和 FFprobe。缺少时点击「仅安装视频环境」，无需修改系统 PATH。引擎和模型分开安装。默认使用下方直链补齐标准组合。1.1.39 及更早版本的内置地址可能不同，请按本手册下载。已有其他受支持的编码器或 VAE 时，先以设置中已识别的文件为准。选中主模型，展开「配套模型」确认三项。打开「加速模型文件夹」放入所选 LoRA，在「加速方案」选择，勿重复叠加。Spark 是开关。自备 MiniMax Turbo FP16 没有已核实的公开地址，勿伪造或重命名 NF4。未使用预设时手动指定匹配步数。点「启动 Tela」并检查「运行中」。启动失败检查本机 18765 端口，不强制结束陌生进程。
 
 **图片**　在「本地环境」检查图片推理状态，无需另装 ComfyUI。兼容设备会自动安装并验证 SageAttention 2.2 和 Triton，失败时回退 PyTorch。核对所选系列的主模型、编码器和 VAE，重新展开模型列表确认识别。首次加载与编译较慢。用户已有的外部环境可复用，不移动或删除原有文件。
 
@@ -70,19 +70,19 @@ nvidia-smi
 
 ## 验收并交接
 
-在用户允许的测试范围内，新建独立测试项目，串行验证所选功能。视频先固定机位拍窗台绿叶，480P、3 秒、不启用高清。MOSS 先生成 1K 蓝色陶瓷杯，单张 50 步。Qwen 接一张已有蓝杯图片，原图比例、1K、Turbo 版 8 步或标准版默认步数，只改杯子颜色。用户未下载 MOSS 时不阻塞已具备条件的其他测试。资源不足先降低分辨率、缩短片长、关高清，必要时建议 INT4。
+在用户允许的测试范围内，新建独立测试项目，串行验证所选功能。视频先固定机位拍窗台绿叶，480P、3 秒、不启用高清。MOSS 先生成 1K 蓝色陶瓷杯，单张，标准版 50 步，MS 搭配 M8 时选 8 步组合。Qwen 接一张已有蓝杯图片，原图比例、1K、Turbo 版 8 步或标准版默认步数，只改杯子颜色。用户未下载 MOSS 时不阻塞已具备条件的其他测试。资源不足先降低分辨率、缩短片长、关高清，必要时建议 INT4。
 
 核对项目目录下 input 中的导入素材、output 中能播放或打开的结果。根目录的 cache、engines、downloads 由软件管理。最终报告硬件、所选模型、路径、校验、实际测试和待办，分别标注「已识别」「已生成」「待用户下载」「未测试」。没有界面控制时提供用户可执行的点击路径和成功标志，不声称已完成界面操作。
 
 ## 模型直链与校验
 
-部分魔搭文件来自社区镜像。按下方路径保存，校验成功后再加载。每个文件的两个下载地址共用同一校验值。
+仅列出原厂或项目团队发布的文件，包含团队转换的量化版。国内优先用魔搭，未列魔搭的文件请用 Hugging Face，连接困难时可用同仓库的第三方 HF Mirror 镜像。每行只下载一次，请遵守各模型的许可。按下方路径保存，核对大小和 SHA-256 后再加载。
 
 ### MiniMax H3 · 视频生成
 
 主模型 H4、H8 二选一，再下载 HT、HV、HA。共四个文件。两种主模型均可用 HT，不必再下载另一份编码器。
 
-**H4　H3 Ref2VA INT4**　[魔搭](https://modelscope.cn/models/llm416101531/MiniMax-H3-INT4/resolve/master/dit/minimax-h3-ref2va-int4.safetensors) · [Hugging Face](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4/resolve/8d84e5ea06fcb341efb78478c2f5a947452f34d9/dit/minimax-h3-ref2va-int4.safetensors)
+**H4　H3 Ref2VA INT4**　[Hugging Face](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4/resolve/8d84e5ea06fcb341efb78478c2f5a947452f34d9/dit/minimax-h3-ref2va-int4.safetensors) · [HF Mirror](https://hf-mirror.com/sfumato-ai/MiniMax-H3-INT4/resolve/8d84e5ea06fcb341efb78478c2f5a947452f34d9/dit/minimax-h3-ref2va-int4.safetensors)
 
 - 保存为 `diffusion_models/MiniMaxH3/minimax-h3-ref2va-int4.safetensors`
 - 文件大小 11773627872 字节，SHA-256 为 `f058e417066074ff6d523c7ccfc839a5766b7721a78629d539b4881b71acff17`
@@ -92,7 +92,7 @@ nvidia-smi
 - 保存为 `diffusion_models/MiniMaxH3/minimax_h3_ref2va_pruned_int8_convrot.safetensors`
 - 文件大小 20970379616 字节，SHA-256 为 `9255f52b6677845ad238f20dfaafa94727053694127ab7f255c048f0f9365779`
 
-**HT　Qwen3-VL 32B INT4**　[魔搭](https://modelscope.cn/models/llm416101531/MiniMax-H3-INT4/resolve/master/text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors) · [Hugging Face](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors)
+**HT　Qwen3-VL 32B INT4**　[Hugging Face](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors) · [HF Mirror](https://hf-mirror.com/sfumato-ai/MiniMax-H3-INT4/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors)
 
 - 保存为 `text_encoders/MiniMaxH3/qwen3vl_32b_minimax_h3_int4.safetensors`
 - 文件大小 14725124160 字节，SHA-256 为 `55aa13b2a012ca32f09f1c898e93f66344f3b897559068d11733dabff6ac0a6b`
@@ -126,19 +126,24 @@ nvidia-smi
 - 保存为 `loras/MiniMaxH3/acceleration/pika_h3_flex_ref2va_comfy_bf16.safetensors`
 - 文件大小 1956172176 字节，SHA-256 为 `e4d058fbd027377b925a0ee607b514ddd9037873fee3afa05d73b302e6f7f8e1`
 
-**A4　AnyFlow 2 4 步**　[魔搭](https://modelscope.cn/models/manateelazycat/AnyFlow2-H3-safetensors/resolve/master/anyflow2_h3_ref2va_33b_4step_bf16.safetensors) · [Hugging Face](https://huggingface.co/sfumato-ai/AnyFlow2-H3-safetensors/resolve/main/anyflow2_h3_ref2va_33b_4step_bf16.safetensors)
+**A4　AnyFlow 2 4 步**　[Hugging Face](https://huggingface.co/sfumato-ai/AnyFlow2-H3-safetensors/resolve/main/anyflow2_h3_ref2va_33b_4step_bf16.safetensors) · [HF Mirror](https://hf-mirror.com/sfumato-ai/AnyFlow2-H3-safetensors/resolve/main/anyflow2_h3_ref2va_33b_4step_bf16.safetensors)
 
 - 保存为 `loras/MiniMaxH3/acceleration/anyflow2_h3_ref2va_33b_4step_bf16.safetensors`
 - 文件大小 2781163424 字节，SHA-256 为 `edd7064a18d9d491be483fae8474800cd3d9a60ef6295c9b2d46493448251262`
 
 ### MOSS Image · 文生图
 
-MS、MB 二选一，再下载 MT、MV。首次使用建议 MS。
+标准版选 MS 或 MB，再加 MT、MV，建议 50 步。**8 步组合**用 MS + MT + MV + M8。M8 是 DiffSynth-Studio 的加速 LoRA，不能单独使用。仅当模型列表显示「MOSS INT8 + DiffSynth · 8 步」时选择该组合，无需再手动叠加 M8。旧版没有该选项时先用标准版。
 
 **MS　SFT INT8**　[魔搭](https://modelscope.cn/models/Comfy-Org/MOSS-Image/resolve/master/diffusion_models/moss_image_sft_int8_convrot.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/diffusion_models/moss_image_sft_int8_convrot.safetensors)
 
 - 保存为 `diffusion_models/MOSS/moss_image_sft_int8_convrot.safetensors`
 - 文件大小 5413698958 字节，SHA-256 为 `b4d1475bc7eeffd7b809e82ea13a1fba1fb85c4e18365af3813722faa5c0fe4f`
+
+**M8　DiffSynth Turbo LoRA · 8 步**　[魔搭](https://modelscope.cn/models/DiffSynth-Studio/MOSS-Image-SFT-TurboLoRA/resolve/master/model-8steps.safetensors) · [Hugging Face](https://huggingface.co/DiffSynth-Studio/MOSS-Image-SFT-TurboLoRA/resolve/main/model-8steps.safetensors)
+
+- 保存为 `loras/MOSS/acceleration/model-8steps.safetensors`
+- 文件大小 621341400 字节，SHA-256 为 `25d6f03ea6305e015a601be75a3f3484c5fc969a092ed793eb960ba396ac3450`
 
 **MB　SFT BF16**　[魔搭](https://modelscope.cn/models/Comfy-Org/MOSS-Image/resolve/master/diffusion_models/moss_image_sft_bf16.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/diffusion_models/moss_image_sft_bf16.safetensors)
 
@@ -186,19 +191,19 @@ QT、QS、QB 三选一，再下载 QE、QV。优先速度用 QT，想试标准�
 
 ### 高清放大 · 可选
 
-视频高清只需 HD。下载后按本文给出的名称保存，去掉来源文件名中的 `_v1` 或 `_conv_v1`。图片高清需要 SD 和 SV，SD 暂无核实过的魔搭同版本，提供第三方 HF Mirror 镜像。
+视频高清只需 HD，保存时去掉文件名中的 `_v1`。图片高清需要 SD 和 SV。请将 SD 从 `seedvr2_7b_fp16.safetensors` 改名为 `seedvr2_ema_7b_fp16.safetensors`，与 SV 放在同一个 SEEDVR2 文件夹。已有可用的高清模型可继续使用。
 
-**HD　H3 潜空间放大**　[魔搭](https://modelscope.cn/models/ZhuYichuan/tela-models/resolve/master/latent_upscale_models/minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/latent_upscale_models/minimax_h3_latent_upscaler_3d_v1_bf16.safetensors)
+**HD　H3 潜空间放大**　[Hugging Face](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/latent_upscale_models/minimax_h3_latent_upscaler_3d_v1_bf16.safetensors) · [HF Mirror](https://hf-mirror.com/Comfy-Org/MiniMax-H3/resolve/main/latent_upscale_models/minimax_h3_latent_upscaler_3d_v1_bf16.safetensors)
 
 - 保存为 `latent_upscale_models/MiniMaxH3/minimax_h3_latent_upscaler_3d_bf16.safetensors`
 - 文件大小 690592992 字节，SHA-256 为 `4f57821f5837f32f7142b67d815606dbd7550f194e5c769f7d6c3f83b146a5e6`
 
-**SD　SeedVR2 7B FP8**　[HF Mirror](https://hf-mirror.com/AInVFX/SeedVR2_comfyUI/resolve/main/seedvr2_ema_7b_fp8_e4m3fn_mixed_block35_fp16.safetensors) · [Hugging Face](https://huggingface.co/AInVFX/SeedVR2_comfyUI/resolve/main/seedvr2_ema_7b_fp8_e4m3fn_mixed_block35_fp16.safetensors)
+**SD　SeedVR2 7B FP16**　[魔搭](https://modelscope.cn/models/Comfy-Org/SeedVR2/resolve/master/diffusion_models/seedvr2_7b_fp16.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/diffusion_models/seedvr2_7b_fp16.safetensors)
 
-- 保存为 `SEEDVR2/seedvr2_ema_7b_fp8_e4m3fn_mixed_block35_fp16.safetensors`
-- 文件大小 8466296338 字节，SHA-256 为 `3d68b5ec0b295ae28092e355c8cad870edd00b817b26587d0cb8f9dd2df19bb2`
+- 保存为 `SEEDVR2/seedvr2_ema_7b_fp16.safetensors`
+- 文件大小 16480583960 字节，SHA-256 为 `2742ca6fee63bc5cc1773f426dd4b07b78cad27f51c9ea5cd42b035e6b592252`
 
-**SV　SeedVR2 VAE**　[魔搭](https://modelscope.cn/models/numz/SeedVR2_comfyUI/resolve/master/ema_vae_fp16.safetensors) · [Hugging Face](https://huggingface.co/numz/SeedVR2_comfyUI/resolve/main/ema_vae_fp16.safetensors)
+**SV　SeedVR2 VAE**　[魔搭](https://modelscope.cn/models/Comfy-Org/SeedVR2/resolve/master/vae/ema_vae_fp16.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/vae/ema_vae_fp16.safetensors)
 
 - 保存为 `SEEDVR2/ema_vae_fp16.safetensors`
 - 文件大小 501324814 字节，SHA-256 为 `20678548f420d98d26f11442d3528f8b8c94e57ee046ef93dbb7633da8612ca1`
