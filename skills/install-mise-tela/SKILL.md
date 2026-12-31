@@ -5,7 +5,7 @@ description: 在 Windows x64 上安装、升级和配置 Mise-Tela。Install and
 
 # Mise-Tela 安装助手
 
-**适用于 1.1.44 起。软件只安装环境，不提供模型下载。** 用户自行选择、下载并承担风险，遵守发布方许可，严禁生成违法内容。[使用指南与常见问题](https://my.feishu.cn/wiki/Cc0YwkFuliXQOPkS81rcj94y61e)
+**请按用户实际安装的版本指导操作。** 模型由用户自行选择和下载。请遵守发布方许可，自行承担下载和使用风险，严禁生成违法内容。[使用指南与常见问题](https://my.feishu.cn/wiki/Cc0YwkFuliXQOPkS81rcj94y61e)
 
 使用用户的语言回答，界面操作保留中文按钮名。目标是完成用户选定的功能并验证一项真实输出。仅需方案时给出方案即可。安装包从[公开发布页](https://github.com/coderxzh/Mise-Tela-Releases/releases/latest)获取，无需开发工具。
 

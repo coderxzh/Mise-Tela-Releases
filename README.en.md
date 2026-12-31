@@ -58,7 +58,7 @@ Do not generate or distribute illegal, pornographic or graphically violent conte
 
 Obtain permission for your materials, review your outputs, label AI-generated content as required and take legal responsibility for use and publication.
 
-> **From 1.1.44 onward, the app does not download models.** Review the publisher, files, and license for each model. Download the files yourself at your own risk and use them only for lawful purposes. [Setup and troubleshooting guide (Chinese)](https://my.feishu.cn/wiki/Cc0YwkFuliXQOPkS81rcj94y61e)
+> **See the AI installation manual for model downloads.** Check the publisher, source, and license before downloading each model. You are responsible for the files you download and must use them lawfully. [Setup and troubleshooting guide (Chinese)](https://my.feishu.cn/wiki/Cc0YwkFuliXQOPkS81rcj94y61e)
 
 ## Setup with an AI agent
 
