@@ -5,6 +5,8 @@ description: 在 Windows x64 上安装、升级和配置 Mise-Tela。Install and
 
 # Mise-Tela 安装助手
 
+**适用于 1.1.44 起。软件只安装环境，不提供模型下载。** 用户自行选择、下载并承担风险，遵守发布方许可，严禁生成违法内容。[使用指南与常见问题](https://my.feishu.cn/wiki/Cc0YwkFuliXQOPkS81rcj94y61e)
+
 使用用户的语言回答，界面操作保留中文按钮名。目标是完成用户选定的功能并验证一项真实输出。仅需方案时给出方案即可。安装包从[公开发布页](https://github.com/coderxzh/Mise-Tela-Releases/releases/latest)获取，无需开发工具。
 
 ## 第一步　先展示声明，等待本人同意
@@ -25,7 +27,7 @@ Mise-Tela 是免费项目，仅供学习与交流。严禁倒卖本软件牟利�
 
 ### 2　第三方模型许可
 
-标准安装包不含模型权重，可按需从第三方模型社区下载。整合版随附部分第三方模型。请遵守各模型发布方的许可协议和使用条款。下载、使用、修改或分发模型，以及将生成内容用于商业用途前，请先确认相关许可。软件免费不代表第三方模型可免费使用或商用。
+本软件不提供模型或模型下载服务。请按《AI 安装手册》自行选择来源、下载并配置第三方模型，自行承担下载和使用风险。请遵守各模型发布方的许可协议和使用条款。下载、使用、修改或分发模型，以及将生成内容用于商业用途前，请先确认相关许可。软件免费不代表第三方模型可免费使用或商用。
 
 ### 3　严禁生成和传播违规内容
 
@@ -39,7 +41,7 @@ Mise-Tela 是免费项目，仅供学习与交流。严禁倒卖本软件牟利�
 
 运行环境和模型就绪后，您可以离线生成图片和视频。素材、提示词和作品均在您的电脑上处理。本地生成不会将这些内容上传至云端，开发者无法通过本软件查看您的本地创作内容。
 
-标准安装版启动时会联网检查更新。下载更新、运行环境、引擎或模型文件也需要联网。这些操作不会上传您的创作内容。
+标准安装版启动时会联网检查更新。下载更新、运行环境或引擎也需要联网。这些操作不会上传您的创作内容。
 
 如果您主动为智能助手或提示词优化配置并使用第三方在线服务，相关对话、提示词和参考图片等会按请求发送至您指定的服务商。请先确认您有权提供这些内容，并了解该服务商的隐私政策。
 
@@ -61,11 +63,11 @@ Mise-Tela 是免费项目，仅供学习与交流。严禁倒卖本软件牟利�
 
 ## 下载模型前　单独确认本次清单
 
-每次准备下载模型、LoRA、高清或风格控制文件时，无论通过软件、命令行还是手动直链，均须先向用户列出本批文件、发布方、来源、许可链接、预计下载量和保存目录，完整展示上方《模型下载与使用须知》，然后单独询问。
+每次用户准备下载模型、LoRA、高清或风格控制文件时，先列出本批文件、发布方、来源、许可链接、预计下载量和保存目录，完整展示上方《模型下载与使用须知》，然后单独询问。
 
-> 您是否已阅读并同意《模型下载与使用须知》及本次所选模型的许可，并同意下载以上文件？
+> 您是否已阅读并同意《模型下载与使用须知》和本次所选模型的许可，愿意自行下载并承担相应风险？
 
-**提问后暂停，等本人明确同意本次清单才可下载。** 同意安装软件不代表同意下载模型。用户未明确同意、拒绝、关闭窗口或无法确认许可时，不发起下载，不改用其他方式继续。更换模型、扩大范围或新增批次须重新确认。软件弹出须知时，必须由用户本人勾选并点击「同意并下载」。
+**等待用户本人明确同意后，提供清单和路径，由用户自行下载。** 不代替用户接受许可或下载权重。用户拒绝、未明确同意或授权不明时停止。变更清单或新增批次须重新确认。用户告知已下载后，按授权协助校验、放置和配置。
 
 ## 用户同意后　询问配置并推荐模型
 
@@ -90,7 +92,7 @@ nvidia-smi
 
 以下为保守建议，非官方最低配置，不能承诺不溢出。
 
-- 显存不足 8 GiB 或 RAM 不足 16 GiB，先评估风险，暂停大文件下载。坚持尝试时只建议 INT4 最短片。
+- 显存不足 8 GiB 或 RAM 不足 16 GiB，先评估风险，暂停大文件下载。32B INT8 编码器约 25.28 GiB，系统内存不足时建议暂缓配置视频。
 - 显存 8 至不足 16 GiB，或 RAM 16 至不足 32 GiB，建议 INT4。资源紧张或速度优先也优先 INT4。
 - 显存至少 16 GiB、RAM 至少 32 GiB，画质优先推荐 INT8。16 GiB + 32 GiB 先做短片，内存紧张时用 INT4。16 GiB + 64 GiB 可优先 INT8。权重可分块调入，系统 RAM 与 SSD 卸载会增加耗时。
 - 默认「自动 · 优先速度」预算最多为总显存减 512 MiB，驱动和实际空闲量会继续限制。不要尝试填满显存。
@@ -101,7 +103,7 @@ nvidia-smi
 
 | 功能 | 文件 ID | 选择规则 |
 | --- | --- | --- |
-| H3 视频 | H4 或 H8，另加 HT、HV、HA | 分别为主模型、32B 编码器、视频 VAE、音频 VAE。两种主模型共用后三份。约 27.9 或 36.4 GiB，建议数据盘留 60 或 75 GiB |
+| H3 视频 | H4 或 H8，另加 HT、HV、HA | 分别为主模型、32B 编码器、视频 VAE、音频 VAE。两种主模型共用后三份。约 39.4 或 48.0 GiB，建议数据盘留 75 或 90 GiB |
 | 加速 LoRA | L4、L8、P6、A4 选一 | LightX2V Fusion Lite 4/8 步、Pika H3 Flex 6 步、AnyFlow 2 4 步。首选 L4，画布自动步数 |
 | MOSS | MS 或 MB，加 MT、MV。MS 可另加 M8 | **由用户自行下载**。提供直链和目标路径。标准版 50 步，8 步组合需 MS、MT、MV、M8 四份文件 |
 | Qwen 编辑 | QT、QS 或 QB 三选一，另加 QE、QV | 优先 Turbo INT8，标准 INT8 选 QS，Turbo BF16 选 QB，8B 编码器和 Qwen VAE |
@@ -114,15 +116,15 @@ nvidia-smi
 
 1. 检查已装版本和程序目录，合适则复用。需要安装或升级时，从[最新稳定版](https://github.com/coderxzh/Mise-Tela-Releases/releases/latest)选与标签版本一致的 `Mise-Tela-Setup-版本号.exe`。可从 [GitHub Release API](https://api.github.com/repos/coderxzh/Mise-Tela-Releases/releases/latest) 读取对应附件的 `size` 和 `digest`，用 `Get-FileHash -Algorithm SHA256 -LiteralPath $installer` 核对。校验失败时停止安装。不要下载源码归档、差量包或可选加速 ZIP 来代替安装器。
 2. 升级前等队列完成，备份重要项目及设置并正常退出。1.1.36 及更早版本需用新版安装器覆盖原程序目录一次。1.1.37 起优先使用应用内更新。不要先卸载、降级或清空项目和模型目录。
-3. 首次安装请用户选择可写的专用程序目录，如 `D:\Mise-Tela\app`，自行阅读并决定是否同意《使用须知与免责声明》。拒绝或关闭声明时停止安装。若出现《模型下载与使用须知》，请用户本人阅读并确认后再下载，不得代为同意安装声明或模型须知。数据根目录有 D 盘时为 `D:\Mise-Tela`，否则为 `%APPDATA%\Mise-Tela\Tela`。通过「设置 → 常规设置」读取实际项目目录和模型目录，勿直接改写应用配置。运行中有任务时先等队列清空，修改路径前再停止 Tela。
+3. 首次安装请用户选择可写的专用程序目录，如 `D:\Mise-Tela\app`，自行阅读并决定是否同意《使用须知与免责声明》。拒绝或关闭声明时停止安装。数据根目录有 D 盘时为 `D:\Mise-Tela`，否则为 `%APPDATA%\Mise-Tela\Tela`。通过「设置 → 常规设置」读取实际项目目录和模型目录，勿直接改写应用配置。运行中有任务时先等队列清空，修改路径前再停止 Tela。
 4. 默认根目录内 `models/diffusion_models`、`models/text_encoders`、`models/vae`、`models/loras` 各自包含 `MiniMaxH3`、`MOSS`、`QwenImage2.1`。加速文件在 `loras/MiniMaxH3/acceleration`，创作 LoRA 在各系列目录。自定义时从「模型目录 · 主模型与 LoRA」选择分类层。重映射手册中的主模型和 LoRA 前缀，编码器和 VAE 与 diffusion_models 同级。视频高清和 SEEDVR2 使用默认 models 下对应路径或已配置的 ComfyUI 同名路径。
-5. 用户已明确同意本批模型许可并授权手动下载后，只下载选定缺件，采用临时 .part 文件，校验长度和 Get-FileHash SHA256 后再放入目标路径。不要覆盖用户的不同版本或移动原工作流文件。网络暂时中断最多重试两次。遇到需要登录、哈希不符或空间不足时暂停该项并汇报，保留已有好文件。不要将自动下载和手动下载同时写入同一路径。
+5. 用户自行下载后，检查文件大小和 Get-FileHash SHA256。遇到临时文件、哈希不符、许可不明或空间不足，停止配置该项并告知用户。不要覆盖或移动已在使用的其他模型。
 
 ## 按用户需求执行
 
 **本地环境**　首次启动打开「配置本地环境 → 一键安装」。已完成时直接复用，中断后从「设置 → 常规设置 → 本地环境」继续。按需求也可单装图片或视频环境。完整环境建议预留 12 GiB，另计模型、缓存和成品。程序目录名为 `app` 时，`engines` 在它的同级，否则一般在程序目录内。下载优先国内线路，失败尝试其他来源。
 
-**视频**　检查应用检测到 Tela、FFmpeg 和 FFprobe。缺少时点击「仅安装视频环境」，无需修改系统 PATH。引擎和模型分开安装。默认使用下方直链补齐标准组合。1.1.39 及更早版本的内置地址可能不同，请按本手册下载。已有其他受支持的编码器或 VAE 时，先以设置中已识别的文件为准。选中主模型，展开「配套模型」确认三项。打开「加速模型文件夹」放入所选 LoRA，在「加速方案」选择，勿重复叠加。Spark 是开关。自备 MiniMax Turbo FP16 没有已核实的公开地址，勿伪造或重命名 NF4。未使用预设时手动指定匹配步数。点「启动 Tela」并检查「运行中」。启动失败检查本机 18765 端口，不强制结束陌生进程。
+**视频**　检查应用检测到 Tela、FFmpeg 和 FFprobe。缺少时点击「仅安装视频环境」，无需修改系统 PATH。引擎和模型分开安装。由用户按本手册自行准备模型。两种 H3 主模型均优先使用 HT（INT8）。已有其他受支持的编码器或 VAE 时，先以设置中已识别的文件为准。选中主模型，展开「配套模型」确认三项。打开「加速模型文件夹」放入所选 LoRA，在「加速方案」选择，勿重复叠加。Spark 是开关。自备 MiniMax Turbo FP16 没有已核实的公开地址，勿伪造或重命名 NF4。未使用预设时手动指定匹配步数。点「启动 Tela」并检查「运行中」。启动失败检查本机 18765 端口，不强制结束陌生进程。
 
 **图片**　在「本地环境」检查图片推理状态，无需另装 ComfyUI。兼容设备会自动安装并验证 SageAttention 2.2 和 Triton，失败时回退 PyTorch。核对所选系列的主模型、编码器和 VAE，重新展开模型列表确认识别。首次加载与编译较慢。用户已有的外部环境可复用，不移动或删除原有文件。
 
@@ -138,7 +140,7 @@ nvidia-smi
 
 下载前点击对应仓库的模型卡，查阅许可及上游授权。直链中从域名到仓库名的部分即为模型卡地址，去掉从 `/resolve/` 开始的路径。HF Mirror 对应的模型卡请查看同名 Hugging Face 原仓库。
 
-仅列出原厂或项目团队发布的文件，包含团队转换的量化版。国内优先用魔搭。未列魔搭的四项优先用第三方 HF Mirror 镜像，失败再用同仓库的 Hugging Face 直链。每行只下载一次，请遵守各模型的许可。按下方路径保存，核对大小和 SHA-256 后再加载。
+仅列出原厂或项目团队发布的文件，包含团队转换的量化版。国内优先用魔搭。未列魔搭的文件优先用第三方 HF Mirror 镜像，失败再用同仓库的 Hugging Face 直链。每行只下载一次，请遵守各模型的许可。按下方路径保存，核对大小和 SHA-256 后再加载。
 
 ### MiniMax H3 · 视频生成
 
@@ -154,10 +156,10 @@ nvidia-smi
 - 保存为 `diffusion_models/MiniMaxH3/minimax_h3_ref2va_pruned_int8_convrot.safetensors`
 - 文件大小 20970379616 字节，SHA-256 为 `9255f52b6677845ad238f20dfaafa94727053694127ab7f255c048f0f9365779`
 
-**HT　Qwen3-VL 32B INT4**　[HF Mirror](https://hf-mirror.com/sfumato-ai/MiniMax-H3-INT4/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors) · [Hugging Face](https://huggingface.co/sfumato-ai/MiniMax-H3-INT4/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int4.safetensors)
+**HT　Qwen3-VL 32B INT8 ConvRot**　[魔搭](https://modelscope.cn/models/Comfy-Org/MiniMax-H3/resolve/master/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors)
 
-- 保存为 `text_encoders/MiniMaxH3/qwen3vl_32b_minimax_h3_int4.safetensors`
-- 文件大小 14725124160 字节，SHA-256 为 `55aa13b2a012ca32f09f1c898e93f66344f3b897559068d11733dabff6ac0a6b`
+- 保存为 `text_encoders/MiniMaxH3/qwen3vl_32b_minimax_h3_int8_convrot.safetensors`
+- 文件大小 27141342152 字节，SHA-256 为 `bc2ced0fbea64757fa9acddccfc0b3f4819d1dcf1da6c124d690d368be283923`
 
 **HV　视频 VAE**　[魔搭](https://modelscope.cn/models/Comfy-Org/MiniMax-H3/resolve/master/vae/minimax_h3_video_vae_int8_convrot.safetensors) · [Hugging Face](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors)
 
@@ -269,3 +271,25 @@ QT、QS、QB 三选一，再下载 QE、QV。优先速度用 QT，想试标准�
 
 - 保存为 `SEEDVR2/ema_vae_fp16.safetensors`
 - 文件大小 501324814 字节，SHA-256 为 `20678548f420d98d26f11442d3528f8b8c94e57ee046ef93dbb7633da8612ca1`
+
+### H3 运动与情绪控制文件 · 可选
+
+请先查看 [MATLOWAI / H3-Dials](https://huggingface.co/MATLOWAI/H3-Dials) 的使用条件。按需自行下载，将文件直接放入 `models/dials/`，不保留仓库的子目录。回到「运动与情绪」点击「重新检测」。
+
+- 冻结 / 疾冲　h3_motion.safetensors　[魔搭](https://modelscope.cn/models/MATLOWAI/H3-Dials/resolve/master/dials/h3_motion.safetensors) · [Hugging Face](https://huggingface.co/MATLOWAI/H3-Dials/resolve/main/dials/h3_motion.safetensors)　14192 字节，SHA-256 `e9f1f4812f6868c3d3fc73936d7283b1dae00f8cdc06cb55a89f317c155f4392`
+
+- 温柔 / 冷酷　h3_evil_cold.safetensors　[魔搭](https://modelscope.cn/models/MATLOWAI/H3-Dials/resolve/master/dials/h3_evil_cold.safetensors) · [Hugging Face](https://huggingface.co/MATLOWAI/H3-Dials/resolve/main/dials/h3_evil_cold.safetensors)　15176 字节，SHA-256 `e41b279fc8748a631223be59a2c1c3f4513bf2f942ebb44b1c522b8ddeb36737`
+
+- 冷静 / 癫狂　h3_evil_unhinged.safetensors　[魔搭](https://modelscope.cn/models/MATLOWAI/H3-Dials/resolve/master/dials/h3_evil_unhinged.safetensors) · [Hugging Face](https://huggingface.co/MATLOWAI/H3-Dials/resolve/main/dials/h3_evil_unhinged.safetensors)　14704 字节，SHA-256 `63ea3a05c3186d8ffd3880b0ed87c92c34bbbfaa4672be3718a3ac8fc5f51cf3`
+
+- 端庄 / 俏皮　h3_evil_impish.safetensors　[魔搭](https://modelscope.cn/models/MATLOWAI/H3-Dials/resolve/master/dials/h3_evil_impish.safetensors) · [Hugging Face](https://huggingface.co/MATLOWAI/H3-Dials/resolve/main/dials/h3_evil_impish.safetensors)　14840 字节，SHA-256 `06438522bfe08d37de07cdfcdcb18cfd7e3992af2d0185996cad9070eb866d8b`
+
+- 真诚 / 魅惑　h3_evil_seductive.safetensors　[魔搭](https://modelscope.cn/models/MATLOWAI/H3-Dials/resolve/master/dials/h3_evil_seductive.safetensors) · [Hugging Face](https://huggingface.co/MATLOWAI/H3-Dials/resolve/main/dials/h3_evil_seductive.safetensors)　15048 字节，SHA-256 `87355861908ed7e786825f28e49b0c49477f6b8dcf5e3181a7b8f18058ac7513`
+
+- 平静 / 压迫　h3_evil_dread.safetensors　[魔搭](https://modelscope.cn/models/MATLOWAI/H3-Dials/resolve/master/dials/h3_evil_dread.safetensors) · [Hugging Face](https://huggingface.co/MATLOWAI/H3-Dials/resolve/main/dials/h3_evil_dread.safetensors)　14904 字节，SHA-256 `ff73015845d64ddd964368c12af33f6867b2dad2f3df0f83c848da04fbfd0637`
+
+- 无风 / 风暴　h3_storm.safetensors　[魔搭](https://modelscope.cn/models/MATLOWAI/H3-Dials/resolve/master/dials/h3_storm.safetensors) · [Hugging Face](https://huggingface.co/MATLOWAI/H3-Dials/resolve/main/dials/h3_storm.safetensors)　14960 字节，SHA-256 `91b7e8a1c7f9a610deb0dec83515be06e4583fb2bd3a42fbb34f9f9b11067cef`
+
+- 平光 / 戏剧光　h3_dramatic_light.safetensors　[魔搭](https://modelscope.cn/models/MATLOWAI/H3-Dials/resolve/master/dials/h3_dramatic_light.safetensors) · [Hugging Face](https://huggingface.co/MATLOWAI/H3-Dials/resolve/main/dials/h3_dramatic_light.safetensors)　17288 字节，SHA-256 `1ab2db524eb640f238fc5b51db24fd45c6710be369ef92e3a0878dc9c028c80f`
+
+- 鲜明现实 / 朦胧回忆　h3_x_memory_present.safetensors　[魔搭](https://modelscope.cn/models/MATLOWAI/H3-Dials/resolve/master/dials/experimental/h3_x_memory_present.safetensors) · [Hugging Face](https://huggingface.co/MATLOWAI/H3-Dials/resolve/main/dials/experimental/h3_x_memory_present.safetensors)　16928 字节，SHA-256 `0e420bad22e53a158e2fd18e83810adda69638398850575c3e695d099075432a`
