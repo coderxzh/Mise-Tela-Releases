@@ -94,7 +94,7 @@ INT4 uses less memory. INT8 generally retains more precision. Start with one set
 | --- | --- |
 | Image runtime | Includes Python, PyTorch and image upscaling dependencies. On compatible systems, setup attempts to install and test SageAttention 2.2 and Triton. PyTorch is the fallback |
 | FFmpeg / FFprobe | Process audio and video and read media metadata |
-| [Tela](https://github.com/sfumato-ai/tela/releases/tag/v0.6.1) | Video inference engine for H3. Download the model weights separately as described below |
+| [Tela](https://github.com/sfumato-ai/tela/releases/tag/v0.6.3) | Video engine for H3. Current builds select CUDA 13.4 or 12.8 by GPU and driver, trying mirrors in China first. Existing installations update in the background and switch when Tela has stopped and the queue is idle. Supply weights separately |
 
 When the program folder is named `app`, the runtime goes in a sibling folder named `engines`. Other installations typically use `engines` inside the program folder.
 
@@ -110,7 +110,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\Mise-Tela-Setup-1.1.37.exe'
 
 ## Generate your first video
 
-1. Download four MiniMax H3 files from [Model downloads](#model-downloads) and save them as listed.
+1. To reuse compatible weights, select ComfyUI’s `models` folder as the checkpoint directory under **General → Model directories**. You can select individual files under **Companion models** without copying or renaming them. For missing files, see the [model list](#model-downloads) and the AI setup guide.
 2. Select the **Ref2VA** checkpoint. Expand **Companion models** (配套模型) and confirm that the checkpoint, text encoder, video VAE and audio VAE are present. Set the VRAM budget (显存预算) to Auto (自动).
 3. If you have no accelerator, select **No acceleration LoRA** (不使用加速 LoRA). Click **Start Tela** (启动 Tela). Create a project and add a **Video generation** (视频生成) node to the canvas.
 4. Try **16:9, 480P, 5 seconds** with upscaling (高清) off. Without an acceleration LoRA, set the sampling steps manually, for example to **20**. For a recognized accelerator below, you can use Auto.
@@ -206,7 +206,7 @@ Change the project location in General settings. Each project has an `input` fol
 
 | Issue | What to check |
 | --- | --- |
-| H3 download buttons missing | Install the video runtime and select MiniMaxH3. The built-in downloader appears only with the default checkpoint directory. For custom paths, use the manual downloads above |
+| H3 download buttons missing | The app lists missing weights before starting Tela. Check the sources and licenses in the [AI setup guide](skills/install-mise-tela/SKILL.md) and download the files yourself |
 | Empty list or missing model | Check the family folder and filename. Return to the app and reopen the model list. A `.metadata.json` file only describes a model. Download the complete `.safetensors` weights |
 | Tela fails to start | Check the GPU driver, video runtime, all four model files and whether another program is using `127.0.0.1:18765` |
 | Out of memory or unusually slow generation | Close other GPU-intensive apps, try INT4, reduce duration and resolution, turn off upscaling, and check available RAM and cache drive space |
